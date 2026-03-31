@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ismail EL ASRAOUI – Cabinet Dentaire</title>
+    <meta name="description" content="Retrouvez le cabinet du Dr. Ismail EL ASRAOUI sur Instagram ou visitez notre site web.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0097A7;
+            --primary-dark: #00788A;
+            --ig-start: #f9ce34;
+            --ig-mid: #ee2a7b;
+            --ig-end: #6228d7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #f0fafb 0%, #e0f7fa 40%, #f5f0ff 100%);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative blobs */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -180px;
+            right: -180px;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,151,167,0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -150px;
+            left: -150px;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(98,40,215,0.08), transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Card container */
+        .card {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 28px;
+            padding: 44px 40px 36px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow:
+                0 4px 24px rgba(0,0,0,0.07),
+                0 16px 48px rgba(0,151,167,0.08);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 0.6s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Logo */
+        .logo-wrap {
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .logo-wrap img {
+            width: 200px;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 16px rgba(0,0,0,0.12));
+        }
+
+        /* Clinic name */
+        .clinic-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1B2F3A;
+            margin-bottom: 5px;
+            letter-spacing: -0.3px;
+        }
+
+        .clinic-name em {
+            font-style: normal;
+            color: var(--primary);
+        }
+
+        /* Tagline */
+        .tagline {
+            font-size: 0.83rem;
+            color: #7A8E9A;
+            font-weight: 400;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        /* Divider */
+        .divider {
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), #4DB6C4);
+            border-radius: 50px;
+            margin: 18px auto 28px;
+        }
+
+        /* Link buttons */
+        .links-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 24px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0);
+            transition: background 0.2s;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-3px) scale(1.01);
+        }
+
+        .link-btn:hover::after {
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* Instagram */
+        .btn-instagram {
+            background: linear-gradient(135deg, var(--ig-start) 0%, var(--ig-mid) 55%, var(--ig-end) 100%);
+            box-shadow: 0 6px 24px rgba(238,42,123,0.35);
+        }
+
+        .btn-instagram:hover {
+            box-shadow: 0 10px 32px rgba(238,42,123,0.45);
+        }
+
+        /* Website */
+        .btn-website {
+            background: linear-gradient(135deg, var(--primary) 0%, #006064 100%);
+            box-shadow: 0 6px 24px rgba(0,151,167,0.35);
+        }
+
+        .btn-website:hover {
+            box-shadow: 0 10px 32px rgba(0,151,167,0.45);
+        }
+
+        .link-btn-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            backdrop-filter: blur(4px);
+        }
+
+        .link-btn-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .link-btn-text h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1px;
+        }
+
+        .link-btn-text p {
+            font-size: 0.78rem;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        .link-btn-arrow {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        /* Footer text */
+        .card-footer {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            font-size: 0.78rem;
+            color: #9AABB7;
+            line-height: 1.6;
+        }
+
+        .card-footer strong {
+            color: #6A7E8A;
+            font-weight: 600;
+        }
+
+        /* Bounce animation on load */
+        .link-btn:nth-child(1) { animation: fadeUp 0.6s ease-out 0.15s both; }
+        .link-btn:nth-child(2) { animation: fadeUp 0.6s ease-out 0.28s both; }
+
+        @media (max-width: 460px) {
+            .card { padding: 36px 24px 28px; }
+            .clinic-name { font-size: 1.25rem; }
+            .link-btn { padding: 16px 18px; gap: 12px; }
+            .link-btn-text h3 { font-size: 0.93rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <!-- Logo -->
+        <div class="logo-wrap">
+            <img src="./Logo.png" alt="Dr. Ismail EL ASRAOUI">
+        </div>
+
+        <!-- Name -->
+        <h1 class="clinic-name">Dr. Ismail <em>EL ASRAOUI</em></h1>
+        <p class="tagline">
+            Implantologie · Chirurgie dentaire · Parodontologie<br>
+            Prothèses · Orthodontie
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- Links -->
+        <div class="links-stack">
+
+            <!-- Instagram -->
+            <a
+                href="https://www.instagram.com/votre_cabinet"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-btn btn-instagram"
+            >
+                <div class="link-btn-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="link-btn-text">
+                    <h3>Instagram</h3>
+                    <p>Suivez nos actualités &amp; conseils</p>
+                </div>
+                <i class="fas fa-arrow-right link-btn-arrow"></i>
+            </a>
+
+            <!-- Website -->
+            <a
+                href="./index.html"
+                class="link-btn btn-website"
+            >
+                <div class="link-btn-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="link-btn-text">
+                    <h3>Notre Site Web</h3>
+                    <p>Services, équipe &amp; rendez-vous</p>
+                </div>
+                <i class="fas fa-arrow-right link-btn-arrow"></i>
+            </a>
+
+        </div>
+
+        <!-- Footer info -->
+        <div class="card-footer">
+            <strong>📍 Dr. Ismail EL ASRAOUI – Cabinet Dentaire</strong><br>
+            📞 +33 1 23 45 67 89 &nbsp;·&nbsp; Lun–Sam 9h–19h
+        </div>
+
+    </div>
+
+</body>
+</html>
